@@ -1,0 +1,1 @@
+# Calculadora-de-Craft-OFFSET.com
