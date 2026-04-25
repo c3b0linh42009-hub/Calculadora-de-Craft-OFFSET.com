@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Craft</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background-image: url('https://cdn.discordapp.com/attachments/1446285523416121446/1459554696846119004/byknw.png?ex=69ed787c&is=69ec26fc&hm=8e0c51413e199057474e1961ef01070bdfa889d272a7f9a28c7449a5008e9ac7&');
+      background-size: cover;
+      color: white;
+      position: relative;
+      z-index: 0;
+    }
+
+    /* 🌑 Filtro preto */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      z-index: -1;
+    }
+
+    h1 { text-shadow: 2px 2px 5px black; margin: 0; }
+
+    input {
+      margin: 5px;
+      padding: 8px;
+      width: 140px;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #ff9100;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .card {
+      border: 1px solid #ff9100;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.6);
+    }
+
+    /* 🔵 BOTÃO DISCORD */
+    .discord-btn {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 9999;
+
+      display: inline-block;
+      padding: 12px 18px;
+      background: #5865F2;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 10px;
+      transition: 0.3s ease;
+      box-shadow: 0 0 10px rgba(88, 101, 242, 0.5);
+      overflow: hidden;
+    }
+
+    .discord-btn:hover {
+      background: #4752C4;
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(88, 101, 242, 0.8);
+    }
+
+    .discord-btn::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: rotate(25deg);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) rotate(25deg); }
+      100% { transform: translateX(100%) rotate(25deg); }
+    }
+
+    /* 🟧 TITULO COM RETANGULO */
+    .title-wrapper {
+      display: inline-block;
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .title-box {
+      position: absolute;
+      inset: 0;
+      background: #ff9100;
+      border-radius: 10px;
+      transform: scale(1.1);
+      z-index: 0;
+      box-shadow: 0 0 15px rgba(255,145,0,0.5);
+    }
+
+    .title-text {
+      position: relative;
+      z-index: 1;
+      padding: 6px 12px;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- 🔵 DISCORD BUTTON -->
+<a href="https://discord.gg/vRCdgh7Ztr" target="_blank" class="discord-btn">
+  💬 Entrar no Discord
+</a>
+
+<!-- 🟧 TITULO COM RETANGULO -->
+<div class="title-wrapper">
+  <div class="title-box"></div>
+  <h1 class="title-text">Calculadora de Craft</h1>
+</div>
+
+<div>
+  <input type="number" id="colete" placeholder="🦺 Colete">
+  <input type="number" id="pistola" placeholder="🔫 Pistola">
+  <input type="number" id="smg" placeholder="💥 SMG">
+  <input type="number" id="escopeta" placeholder="🧨 Escopeta">
+  <input type="number" id="rifle" placeholder="🎯 Rifle">
+  <input type="number" id="peca1" placeholder="🔩 Peça Básica">
+  <input type="number" id="peca2" placeholder="⚙️ Peça Avançada">
+</div>
+
+<button onclick="calcular()">Calcular</button>
+
+<div id="resultado"></div>
+
+<script>
+function calcular() {
+  const q = {
+    colete: +document.getElementById('colete').value || 0,
+    pistola: +document.getElementById('pistola').value || 0,
+    smg: +document.getElementById('smg').value || 0,
+    escopeta: +document.getElementById('escopeta').value || 0,
+    rifle: +document.getElementById('rifle').value || 0,
+    peca1: +document.getElementById('peca1').value || 0,
+    peca2: +document.getElementById('peca2').value || 0,
+  };
+
+  const receitas = {
+    "🦺 Colete": { quantidade: q.colete, materiais: { "🌿 Fibra": 5, "🐾 Pele": 3, "🧥 Couro": 2, "🧵 Tecido": 5 } },
+    "🔫 Pistola": { quantidade: q.pistola, materiais: { "🪙 Cobre": 1, "🔩 Níquel": 1, "💣 Pólvora": 1, "💵 Dinheiro": 1500 } },
+    "💥 SMG": { quantidade: q.smg, materiais: { "🪙 Cobre": 1, "🔩 Níquel": 2, "💣 Pólvora": 2, "💵 Dinheiro": 2000 } },
+    "🧨 Escopeta": { quantidade: q.escopeta, materiais: { "🪙 Cobre": 1, "🔩 Níquel": 2, "💣 Pólvora": 2, "💵 Dinheiro": 1500 } },
+    "🎯 Rifle": { quantidade: q.rifle, materiais: { "🪙 Cobre": 1, "🔩 Níquel": 3, "💣 Pólvora": 3, "💵 Dinheiro Sujo": 3000 } },
+    "🔩 Peça Básica": { quantidade: q.peca1, materiais: { "🧱 ABS": 2, "🔧 Alumínio": 1, "🛞 Borracha": 1, "🔩 Metal": 2, "💵 Dinheiro Sujo": 400 } },
+    "⚙️ Peça Avançada": { quantidade: q.peca2, materiais: { "🔧 Alumínio": 1, "🛠️ Aço": 2, "🛞 Borracha": 1, "🥉 Bronze": 1, "🧬 Polímero": 1, "💵 Dinheiro Sujo": 600 } }
+  };
+
+  const div = document.getElementById('resultado');
+  div.innerHTML = '';
+
+  for (let item in receitas) {
+    const data = receitas[item];
+    if (data.quantidade > 0) {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      let html = `<strong>${item} x${data.quantidade}</strong><br>`;
+      for (let mat in data.materiais) {
+        html += `${mat}: ${data.materiais[mat] * data.quantidade}<br>`;
+      }
+
+      card.innerHTML = html;
+      div.appendChild(card);
+    }
+  }
+}
+</script>
+
+</body>
+</html>
